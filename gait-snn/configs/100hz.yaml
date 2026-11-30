@@ -1,0 +1,74 @@
+# Config per le registrazioni a 100 Hz (firmware 100 Hz, solo acc, gyr e forza).
+# Uguale a 50hz.yaml tranne i parametri contati in campioni, raddoppiati o ricalcolati
+# per avere le stesse durate e costanti di tempo che a 50 Hz, e le tre velocita' lenta/normale/veloce.
+paths:
+  raw: ../registgrazioni/100hz               # scritti qui da pc/cavigliera_logger.py
+  processed: data/100hz/processed
+  results: results/100hz
+fs_hz: 100
+time_col: tempo_ms
+trim_start_s: 30                 # secondi iniziali scartati
+inventory: data/100hz/inventario.csv   # tenere, velocita, escludi_intervalli per file (scripts/00_inventario.py)
+min_segment_s: 20                # tratti più corti rimasti tra due esclusioni vengono scartati
+imu_cols: [acc_x, acc_y, acc_z, gyr_x, gyr_y, gyr_z]
+accel_idx: [0, 1, 2]
+fsr_col: forza_V
+
+groundtruth:
+  method: absolute               # absolute (soglie in volt) | relative (percentili)
+  abs_threshold_v: 0.5
+  abs_peak_v: 2.0
+  abs_min_contact_ms: 40
+  abs_merge_ms: 200
+  fsr_smooth_ms: 20              # solo relative
+  rel_threshold: 0.3             # solo relative
+  refractory_ms: 300             # solo relative
+  latency_search_ms: 100
+
+eval:
+  tol_ms: 30                     # fissata prima di guardare i risultati
+  refractory_ms: 300
+
+gyro:                            # baseline sulla velocità angolare sagittale (GyroDetector)
+  cutoff_hz: [2, 3, 4, 5, 6, 8, 10]   # passa-basso Butterworth a fase zero; lista = scelto sul train
+  order: 2
+  peak_distance_s: 0.6           # distanza minima tra picchi di metà oscillazione
+  height_quantiles: [0.5, 0.99, 25]   # griglia dell'altezza minima dei picchi (quantili, scelta sul train)
+  search_s: 0.5                  # finestra per i minimi prima/dopo il picco
+  max_offset_s: 0.5
+  segno: 1                       # -1 = picchi sul segnale negato (asse montato al contrario)
+
+target:
+  sigma_ms: 40
+  delay_ms: 20                   # ritardo di uscita dei modelli causali
+
+training:
+  crop_len: 512                  # 5,1 s come i 256 campioni a 50 Hz
+  batch_size: 32
+  steps_per_epoch: 30
+  epochs: 40
+  patience: 8
+  lr: 0.002
+  pos_alpha: 10.0                # peso extra vicino agli eventi: 1 + alpha * target
+  n_val_crops: 64
+  seeds: [0, 1, 2, 3, 4]
+
+encoding:
+  scheme: delta                  # delta | rate
+  delta_thr: 0.5                 # scelta sulla validation di fold0 (results/100hz/soglia_delta/scelta_soglia.md)
+  rate_scale: 3.0
+
+snn:
+  hidden: 48
+  beta: 0.95                     # costante di tempo ~190 ms come beta 0.9 a 50 Hz
+  beta_out: 0.89                 # ~90 ms come beta_out 0.8 a 50 Hz
+  slope: 25
+
+cnn:
+  channels: 16
+  kernel: 17                     # 2 strati: campo visivo ~330 ms come kernel 9 a 50 Hz
+
+splits:
+  kfold: 3                       # 3 prove per velocità (lenta_2026-11-25_19-26-52 esclusa, troppo corta): una per velocità in ogni fold
+  montaggio: []   # prove con la cavigliera montata in modo diverso: solo test (protocollo montaggio)
+  speeds: [lenta, normale, veloce]

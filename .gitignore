@@ -1,5 +1,3 @@
 __pycache__/
 .venv/
 .vscode/
-pc/dati.csv
-pc/camminata_*.csv

@@ -1,0 +1,24 @@
+# i CSV registrati sono in ../registgrazioni/; qui restano solo gli inventari compilati a mano
+# eventi e grafici di controllo: su git solo quelli a 100 Hz
+data/*/processed/
+!data/100hz/processed/
+data/synthetic/
+
+# su git vanno solo i risultati a 100 Hz
+results/*
+!results/100hz/
+# niente report (risultati_reti, sintesi) né pdf: tra i .md in results/100hz/ solo summary.md,
+# piu' le tabelle .md nelle sottocartelle
+results/100hz/*.md
+!results/100hz/summary.md
+results/100hz/**/*.pdf
+
+# script del report (risultati_reti.md e .pdf): resta solo in locale
+scripts/09_report_risultati.py
+
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# README solo in locale
+README.md

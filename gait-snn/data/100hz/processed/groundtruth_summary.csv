@@ -1,0 +1,10 @@
+trial,speed,min,n_events,stride_med_s,stride_max_s,n_stride_anomali,cv_%,manuale
+lenta_2026-11-25_18-44-39,lenta,4.7,195,1.45,1.6,0,2.4,False
+lenta_2026-11-25_18-53-10,lenta,5.5,233,1.41,1.6,0,3.2,False
+lenta_2026-11-25_19-37-09,lenta,2.5,104,1.41,1.7,0,6.0,False
+normale_2026-11-25_18-59-38,normale,5.2,243,1.27,1.5,0,2.6,False
+normale_2026-11-25_19-06-57,normale,5.3,258,1.24,1.4,0,2.3,False
+normale_2026-11-25_19-30-19,normale,2.5,116,1.28,1.4,0,2.8,False
+veloce_2026-11-25_19-13-43,veloce,4.9,258,1.14,1.2,0,2.5,False
+veloce_2026-11-25_19-20-33,veloce,5.5,285,1.15,1.2,0,2.5,False
+veloce_2026-11-25_19-33-52,veloce,2.5,129,1.16,1.2,0,1.7,False

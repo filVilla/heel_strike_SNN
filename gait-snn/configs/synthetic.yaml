@@ -1,0 +1,56 @@
+# Dati sintetici di scripts/make_synthetic.py (200 Hz).
+paths:
+  raw: data/synthetic/raw
+  processed: data/synthetic/processed
+  results: results/synthetic
+fs_hz: 200
+time_col: t_ms
+trim_start_s: 0
+imu_cols: [ax, ay, az, gx, gy, gz]
+accel_idx: [0, 1, 2]
+fsr_col: fsr
+
+groundtruth:
+  method: relative
+  fsr_smooth_ms: 20
+  rel_threshold: 0.3
+  refractory_ms: 300
+  latency_search_ms: 100
+
+eval:
+  tol_ms: 30
+  refractory_ms: 300
+
+target:
+  sigma_ms: 15
+  delay_ms: 40
+
+training:
+  crop_len: 256
+  batch_size: 32
+  steps_per_epoch: 30
+  epochs: 40
+  patience: 8
+  lr: 0.002
+  pos_alpha: 10.0
+  n_val_crops: 64
+  seeds: [0, 1, 2, 3, 4]
+
+encoding:
+  scheme: delta
+  delta_thr: 0.25
+  rate_scale: 3.0
+
+snn:
+  hidden: 48
+  beta: 0.9
+  beta_out: 0.8
+  slope: 25
+
+cnn:
+  channels: 16
+  kernel: 9
+
+splits:
+  kfold: 4
+  speeds: [slow, normal, fast]

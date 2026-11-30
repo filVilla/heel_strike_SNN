@@ -3,7 +3,7 @@
 #          durata dell'appoggio, spostamento della cavigliera) e dice se la registrazione PASSA.
 # A cosa serve: decidere se un file e' abbastanza buono per i grafici e il training delle reti.
 #               I controlli bloccanti riguardano acc, gyr e forza; quelli sull'orientamento sono solo avvisi.
-# Uso: python3 verifica.py dati/normale.csv [dati/veloce.csv ...] [--da 30]
+# Uso: python3 verifica.py ../dati/100hz/normale.csv [../dati/100hz/veloce.csv ...] [--da 30]
 
 import argparse
 
@@ -39,8 +39,10 @@ def controlla(percorso):
     # (descrizione, valore misurato, passa?)
     righe = [
         ("durata analizzata >= 120 s", f"{t[-1] - t[0]:.0f} s", t[-1] - t[0] >= 120),
-        ("campionamento senza buchi (dt max <= 25 ms)", f"{d['tempo_ms'].diff().max():.0f} ms",
-         d["tempo_ms"].diff().max() <= 25),
+        # 1.25 volte il periodo: 25 ms a 50 Hz, 12.5 ms a 100 Hz
+        ("campionamento senza buchi (dt max <= 1.25 periodi)",
+         f"{d['tempo_ms'].diff().max():.1f} ms su {d['tempo_ms'].diff().median():.0f}",
+         d["tempo_ms"].diff().max() <= 1.25 * d["tempo_ms"].diff().median()),
         ("passi al minuto tra 40 e 70", f"{60 * len(hs) / (t[-1] - t[0]):.0f}",
          40 <= 60 * len(hs) / (t[-1] - t[0]) <= 70),
         ("stride regolare (CV <= 10%)", f"{100 * st.std() / st.mean():.1f}%", st.std() / st.mean() <= 0.1),
