@@ -11,11 +11,7 @@
 #   scripts/run.sh 100hz analisi --rapido
 #       1 seed e 3 epoche, solo per controllare che tutto giri
 #
-# Prima dell'analisi bisogna scegliere encoding.delta_thr con
-#   scripts/08_soglia_delta.py --config configs/<frequenza>.yaml
-# e scriverla nella config.
-# I CSV vengono letti da paths.raw nella config (../registgrazioni/<frequenza>/).
-# Lo script si puo' lanciare da qualunque cartella.
+
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
